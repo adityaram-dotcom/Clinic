@@ -11,7 +11,7 @@
   ],
   "services": [
     {
-      "name": "Private PostgreSQL for Clinic Ledger",
+      "name": "Private PostgreSQL for Sugar and Scale Clinic Ledger",
       "check": "sh scripts/preview-db.sh check",
       "install": "sh scripts/preview-db.sh install",
       "start": "sh scripts/preview-db.sh start",

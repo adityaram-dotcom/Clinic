@@ -62,7 +62,10 @@ const longDay = (date) =>
 const shortDay = (date) => dateLabel(date, { day: "numeric", month: "short" });
 const timestamp = (date) =>
   dateLabel(date, { dateStyle: "medium", timeStyle: "short" });
-export const brand = `<span class="brand"><img src="/mark.svg" width="40" height="40" alt="" /><span><strong>Clinic Ledger</strong><small>Practice revenue</small></span></span>`;
+const brandName = "Sugar and Scale";
+const productName = "Clinic Ledger";
+const appName = `${brandName} ${productName}`;
+export const brand = `<span class="brand"><img src="/mark.svg" width="40" height="40" alt="" /><span><strong>${brandName}</strong> <small>${productName}</small></span></span>`;
 const addButton = `<button class="btn primary" data-action="entry">${icon("plus")} Add entry</button>`;
 
 export function authView(mode, invite, embedded = false) {
@@ -78,7 +81,7 @@ export function authView(mode, invite, embedded = false) {
     ${accept ? `<label>Invite code<input required name="code" value="${esc(invite?.code)}" autocomplete="off" maxlength="100" /></label>` : ""}
     <label>Password<input required name="password" type="password" autocomplete="${signup || accept ? "new-password" : "current-password"}" minlength="10" maxlength="128" placeholder="${signup || accept ? "At least 10 characters" : "Enter your password"}" /></label>
     <p class="error" role="alert" hidden></p><button class="btn primary auth-submit" type="submit">${accept ? "Accept invitation" : signup ? "Create account" : "Sign in"} ${icon("arrow")}</button>
-    </form><div class="auth-links">${signup || accept ? 'Already have an account? <button data-auth="login" class="text-btn">Sign in</button>' : 'New to Clinic Ledger? <button data-auth="signup" class="text-btn">Create an account</button>'}</div>
+    </form><div class="auth-links">${signup || accept ? 'Already have an account? <button data-auth="login" class="text-btn">Sign in</button>' : 'New here? <button data-auth="signup" class="text-btn">Create an account</button>'}</div>
     ${accept ? "" : '<button class="text-btn invite-mode" data-auth="accept">I have a staff invite</button>'}
     ${embedded ? '<div class="auth-links"><a href="/" target="_blank" rel="noopener noreferrer">Open sign-in in a new tab</a></div>' : ""}</div>
     <div class="auth-foot">${icon("shield")} Your workspace is shared only with your invited team.</div></section>
@@ -210,7 +213,7 @@ export function inviteDialog(address = "") {
 }
 
 export function inviteReady(link, email, code) {
-  const mail = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent("Your Clinic Ledger invitation")}&body=${encodeURIComponent(`Use this link to join Clinic Ledger:\n\n${link}`)}`;
+  const mail = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(`Your ${appName} invitation`)}&body=${encodeURIComponent(`Use this link to join ${appName}:\n\n${link}`)}`;
   return dialogFrame(
     "Invitation ready",
     "Copy the link or open your email app to send it. The link expires in seven days.",

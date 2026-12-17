@@ -1,4 +1,4 @@
-# Clinic Ledger
+# Sugar and Scale Clinic Ledger
 
 A private, mobile-first consultation revenue tracker for doctors and their invited staff. The ledger uses Node.js 22.16+, Express, and PostgreSQL 14 or newer.
 
@@ -6,7 +6,7 @@ A private, mobile-first consultation revenue tracker for doctors and their invit
 
 ```sh
 npm ci
-# Set DATABASE_URL for a PostgreSQL database you created for Clinic Ledger.
+# Set DATABASE_URL for a PostgreSQL database you created for the app.
 npm run db:migrate
 npm start
 ```

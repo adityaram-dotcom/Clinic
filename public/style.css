@@ -165,23 +165,30 @@ th,
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
+  gap: 8px;
   text-align: left;
-  line-height: 1.2;
+  line-height: 1.13;
+}
+.brand img {
+  flex: 0 0 auto;
 }
 .brand strong,
 .brand small {
   display: block;
 }
 .brand strong {
-  letter-spacing: -0.045em;
-  font-size: 1.16rem;
-  font-weight: 760;
+  color: #12655f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.13rem;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 .brand small {
-  color: var(--muted);
-  font-size: 0.75rem;
-  margin-top: 4px;
+  color: var(--deep);
+  font-size: 0.74rem;
+  font-weight: 700;
+  margin-top: 3px;
 }
 .eyebrow {
   display: flex;
