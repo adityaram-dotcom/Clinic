@@ -1,0 +1,107 @@
+revolte:
+  version: "1"
+  project: clinic
+  appName: Clinic revenue tracker
+  env:
+    preview:
+      services:
+        rid_1:
+          type: WEB_SERVICE
+          name: web
+          entryPoint: server/index.js
+          specifications:
+            cpu: 2
+            memory: 2
+            storage: 30
+          properties:
+            health: /api/health
+            port: 8080
+            loadBalancerMode: shared
+            preScript:
+              - npm run db:migrate
+            variables:
+              NODE_ENV: production
+              PORT: "8080"
+              COOKIE_SECURE: "1"
+              DATABASE_URL: "#{db.dbConnectionString}"
+        rid_2:
+          type: DATABASE
+          name: db
+          specifications:
+            engine: postgres
+            cpu: 2
+            memory: 1
+            storage: 30
+    qa:
+      branch: qa
+      services:
+        rid_1:
+          type: WEB_SERVICE
+          name: web
+          entryPoint: server/index.js
+          specifications:
+            cpu: 2
+            memory: 2
+            storage: 30
+          properties:
+            health: /api/health
+            port: 8080
+            loadBalancerMode: shared
+        rid_2:
+          type: DATABASE
+          name: db
+          specifications:
+            engine: postgres
+            cpu: 2
+            memory: 1
+            storage: 30
+    staging:
+      branch: staging
+      services:
+        rid_1:
+          type: WEB_SERVICE
+          name: web
+          entryPoint: server/index.js
+          specifications:
+            cpu: 2
+            memory: 2
+            storage: 30
+          properties:
+            health: /api/health
+            port: 8080
+            loadBalancerMode: shared
+        rid_2:
+          type: DATABASE
+          name: db
+          specifications:
+            engine: postgres
+            cpu: 2
+            memory: 1
+            storage: 30
+    production:
+      branch: main
+      services:
+        rid_1:
+          type: WEB_SERVICE
+          name: web
+          entryPoint: server/index.js
+          specifications:
+            cpu: 2
+            memory: 2
+            storage: 50
+            autoScaling:
+              replica:
+                min: 1
+                max: 3
+          properties:
+            health: /api/health
+            port: 8080
+            loadBalancerMode: dedicated
+        rid_2:
+          type: DATABASE
+          name: db
+          specifications:
+            engine: postgres
+            cpu: 2
+            memory: 1
+            storage: 30

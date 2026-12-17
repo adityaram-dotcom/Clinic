@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "start": "sh scripts/preview-start.sh",
+  "port": 4173,
+  "install": [
+    {
+      "name": "Install pinned npm dependencies",
+      "check": "test -d node_modules/express && test -d node_modules/pg && test -x node_modules/.bin/eslint",
+      "run": "npm ci"
+    }
+  ],
+  "services": [
+    {
+      "name": "Private PostgreSQL for Sugar and Scale Clinic Ledger",
+      "check": "sh scripts/preview-db.sh check",
+      "install": "sh scripts/preview-db.sh install",
+      "start": "sh scripts/preview-db.sh start",
+      "ready": "sh scripts/preview-db.sh ready"
+    }
+  ],
+  "build": [{ "name": "Check app entry points", "run": "npm run build" }]
+}
